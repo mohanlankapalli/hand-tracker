@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hand Tracker</title>
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- MediaPipe Libraries (from internet CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <h1>🖐️ HAND TRACKER</h1>
+  <p class="subtitle">MEDIAPIPE · first EDITION</p>
+
+  <!-- Camera + Canvas wrapper -->
+  <div class="container">
+    <video id="video" autoplay playsinline></video>
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <!-- Status message -->
+  <p class="status" id="status">
+    <span class="dot"></span> Loading model...
+  </p>
+
+  <!-- Info panel -->
+  <div class="info-box">
+    <div><span class="label">HANDS DETECTED : </span><span class="val" id="handCount">0</span></div>
+    <div><span class="label">LANDMARKS      : </span><span class="val">31 points per hand</span></div>
+    <div><span class="label">MODEL          : </span><span class="val">MediaPipe Hands (lite)</span></div>
+    <div><span class="label">HOW IT WORKS   : </span><span class="val">Camera → ML model → Draw dots & lines</span></div>
+  </div>
+
+  <!-- Your JS -->
+  <script src="js/config.js"></script>
+  <script src="js/draw.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
